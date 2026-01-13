@@ -1,27 +1,38 @@
-35 / 35 test cases passed.
-Runtime: 0 ms
-Memory Usage: 16.8 MB
-somehow beats 100% of other LeetCode Submissions
+# Binary Tree Level Order Traversal (C++)
 
-nodes entered in as nested integers, for example root = [3,9,20,null,null,15,7] supplied, with structure:
-  
-   3
-  /\
-9    20
-     /\
-    15 7
+C++ solution for the Binary Tree Level Order Traversal problem (breadth-first traversal that returns values level by level).
 
-code reads in root and returns a vector of vector of integers, where node points to the next two below it
-Used back inserter from the STL for memory efficiency and breadth first entered all the nodes for high speed.
-Basic idea is running two deques of TreeNode object pointers with the current row and the last row to effectively link up the objects in order.
-Code is extremely efficient but readability could be much better, possible that deque could be replaced with more memory efficient container with better planning
+> Input is typically represented as a level-order array:
+> `root = [3,9,20,null,null,15,7]`
 
- * Definition for a binary tree node.
- * struct TreeNode {
- *     int val;
- *     TreeNode *left;
- *     TreeNode *right;
- *     TreeNode() : val(0), left(nullptr), right(nullptr) {}
- *     TreeNode(int x) : val(x), left(nullptr), right(nullptr) {}
- *     TreeNode(int x, TreeNode *left, TreeNode *right) : val(x), left(left), right(right) {}
- * };
+## Example
+
+We receive conceptually:
+3
+/\
+9 20 
+  \
+15 7 
+
+And output: 
+
+[
+  [3],
+  [9, 20],
+  [15, 7]
+]
+
+This returns as a vector of a vector of integers. 
+
+## Algorithm 
+
+The BFS is implemented using two deques. `lastRow` stores the nodes at the level currently being stored, and `nextRow` tracks the child nodes each `TreeNode` has. 
+1. Push `root` (our `TreeNode*`) onto `lastRow`.
+2. While `lastRow` is not empty:
+   1. From left to right, read in all the nodes in `lastRow`, and store their values.
+   2. Push each node's left and right branches onto `nextRow`.
+   3. Push values into eventual solution.
+   4. Shift `nextRow` to `lastRow`
+   5. Repeat 
+   
+This has a time-complexity of O(n), as well as lower memory requirements than 100% of other submissions at time of writing. 
